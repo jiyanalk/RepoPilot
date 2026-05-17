@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 
 from repopilot.agent import RepoPilotAgent, RepoPilotConfig
+from repopilot.eval.runner import EvalRunner
 from repopilot.workspace import summarize_command_result
 
 
@@ -62,7 +63,30 @@ def run_command(args: argparse.Namespace) -> int:
 
 
 def eval_command(args: argparse.Namespace) -> int:
-    print("Eval command is not implemented yet.")
+    try:
+        runner = EvalRunner(
+            task_dir=args.task_dir,
+            backend_name=args.backend,
+            verbose=args.verbose,
+            trace=args.trace,
+        )
+        results = runner.run_all()
+    except Exception as exc:
+        print(f"Eval error: {exc}")
+        return 1
+
+    success_count = sum(1 for item in results if item.get("success"))
+    test_passed_count = sum(1 for item in results if item.get("test_passed"))
+    print(f"Total tasks: {len(results)}")
+    print(f"Success count: {success_count}")
+    print(f"Test passed count: {test_passed_count}")
+    print(f"Results path: {runner.results_path}")
+    print(f"Eval report path: {runner.eval_report_path}")
+    print(f"Task success rate: {runner.metrics.get('task_success_rate', 0.0)}")
+    print(f"Test pass rate: {runner.metrics.get('test_pass_rate', 0.0)}")
+    print(f"Average runtime: {runner.metrics.get('avg_runtime_seconds', 0.0)}")
+    if not results:
+        print("No eval tasks were found.")
     return 0
 
 

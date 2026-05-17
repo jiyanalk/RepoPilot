@@ -7,3 +7,15 @@ reports/
 .repopilot_runs/
 eval_results.json
 eval_report.md
+.pytest_cache/
+*.pyo
+*.pyd
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+.idea/
