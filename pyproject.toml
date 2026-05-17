@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repopilot"
+version = "0.1.0"
+description = "Repository maintenance agent scaffold for future OpenHands SDK integration."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pytest",
+  "python-dotenv",
+]
+
+[project.scripts]
+repopilot = "repopilot.cli:main"
